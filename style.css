@@ -1,0 +1,96 @@
+:root {
+  --bg: #071026;
+  --card: #0f1724;
+  --accent1: #06b6d4;
+  --accent2: #7c3aed;
+  --text: #e6eef6;
+  --muted: #9ca3af;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background: linear-gradient(180deg, var(--bg), #07192a 80%);
+  color: white;
+}
+
+
+.card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border: none;
+  border-radius: 10px;
+}
+
+
+.time-display {
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: white;
+}
+
+
+.time-display-sm {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: white;
+}
+
+
+.lap-list {
+  margin-top: 10px;
+  max-height: 260px;
+  overflow: auto;
+}
+.list-group-item {
+  background: transparent;
+  border: none;
+  color: white !important;
+}
+
+.timer-finish {
+  animation: tmFlash 1s ease-in-out 3;
+}
+
+.input-error {
+  border: 1px solid red !important;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5) !important;
+  transition: box-shadow 0.3s ease-in-out;
+}
+@keyframes tmFlash {
+  0% {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+  50% {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 30px rgba(124, 58, 237, 0.25);
+  }
+  100% {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+
+@media (max-width: 767px) {
+  .time-display {
+    font-size: 1.4rem;
+  }
+  .time-display-sm {
+    font-size: 1.1rem;
+  }
+}
